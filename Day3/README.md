@@ -257,48 +257,61 @@ This equation shows that the switching threshold depends on the relative strengt
 
 ## 2.3 Analytical Expression of (W/L)p and (W/L)n as a Function of Vm
 
-In this section, we studied the reverse relationship between the switching threshold and transistor sizing ratios.
+In this section, we studied how to calculate the required PMOS and NMOS transistor sizing ratios for a desired switching threshold voltage (Vm).
 
-Instead of calculating Vm from the transistor dimensions, we determine the required transistor sizing ratio for a desired switching threshold.
+At the switching threshold, the NMOS and PMOS drain currents are equal in magnitude.
 
-Starting from the current balance condition:
+**Step 1: Current Equality**
 
-\[
+$$
 I_{Dn}=|I_{Dp}|
-\]
+$$
 
-Using the square-law model:
+**Step 2: Apply the Square-Law Current Equations**
 
-\[
+$$
+\frac{1}{2}\beta_n(V_m-V_{Tn})^2
+=
+\frac{1}{2}\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
+$$
+
+**Step 3: Simplify the Equation**
+
+$$
 \beta_n(V_m-V_{Tn})^2
 =
 \beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-\]
+$$
 
 Rearranging:
 
-\[
+$$
 \frac{\beta_p}{\beta_n}
 =
 \left(
 \frac{V_m-V_{Tn}}
 {V_{DD}-V_m-|V_{Tp}|}
 \right)^2
-\]
+$$
 
-Since:
+**Step 4: Substitute the Transistor Strength Equations**
 
-\[
-\beta_n=\mu_n C_{ox}(W/L)_n
-\]
+For NMOS:
 
-\[
-\beta_p=\mu_p C_{ox}(W/L)_p
-\]
+$$
+\beta_n=\mu_n C_{ox}\left(\frac{W}{L}\right)_n
+$$
 
-The required sizing relationship can be expressed as:
+For PMOS:
 
-\[
+$$
+\beta_p=\mu_p C_{ox}\left(\frac{W}{L}\right)_p
+$$
+
+**Step 5: Final Transistor Sizing Relationship**
+
+$$
+\boxed{
 \frac{(W/L)_p}{(W/L)_n}
 =
 \frac{\mu_n}{\mu_p}
@@ -306,16 +319,26 @@ The required sizing relationship can be expressed as:
 \frac{V_m-V_{Tn}}
 {V_{DD}-V_m-|V_{Tp}|}
 \right)^2
-\]
+}
+$$
 
-### Why Is This Analysis Important?
+**Where:**
 
-- Helps select appropriate NMOS and PMOS dimensions.
-- Allows designers to target a required switching threshold.
-- Helps balance pull-up and pull-down transistor strengths.
-- Provides a mathematical foundation for CMOS inverter design.
+- $W$ = Channel width
+- $L$ = Channel length
+- $\mu_n$ = Electron mobility
+- $\mu_p$ = Hole mobility
+- $V_m$ = Switching threshold voltage
+- $V_{DD}$ = Supply voltage
+- $V_{Tn}$ = NMOS threshold voltage
+- $V_{Tp}$ = PMOS threshold voltage
+- $C_{ox}$ = Gate oxide capacitance per unit area
 
-The analytical calculation gives an initial sizing estimate, which can then be verified through SPICE simulation.
+**Key Observation:**
+
+The PMOS-to-NMOS sizing ratio determines the relative driving strengths of the two transistors. By adjusting their dimensions, we can control the switching threshold of a CMOS inverter.
+
+*Note: The above derivation is based on the ideal long-channel MOSFET square-law model.*
 
 ## 2.4 Static and Dynamic Simulation of CMOS Inverters
 
