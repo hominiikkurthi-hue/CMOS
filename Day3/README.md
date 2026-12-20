@@ -203,9 +203,9 @@ The switching threshold depends on the relative driving strengths of NMOS and PM
 
 The drain current of a MOSFET in the saturation region can be approximately represented by:
 
-\[
-I_D=\frac{1}{2}\mu C_{ox}\frac{W}{L}(V_{GS}-V_T)^2
-\]
+$$
+I_D = \frac{1}{2}\mu C_{ox}\left(\frac{W}{L}\right)(V_{GS}-V_T)^2
+$$
 
 Where:
 
@@ -219,21 +219,21 @@ Where:
 
 At the switching threshold, the magnitudes of NMOS and PMOS drain currents are approximately equal.
 
-\[
-I_{Dn}=|I_{Dp}|
-\]
+$$
+I_{Dn} = |I_{Dp}|
+$$
 
 Using the long-channel square-law model, the switching threshold can be expressed as:
 
-\[
-V_m=
+$$
+V_m =
 \frac{
 \sqrt{\beta_p}(V_{DD}-|V_{Tp}|)
 +\sqrt{\beta_n}V_{Tn}
 }{
 \sqrt{\beta_n}+\sqrt{\beta_p}
 }
-\]
+$$
 
 Where:
 
