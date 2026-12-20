@@ -182,156 +182,146 @@ Characteristics:
 | Application | Switching ON state | Amplifier circuits |
 
 ---
-
 ## 7. Introduction to SPICE
 
 SPICE stands for **Simulation Program with Integrated Circuit Emphasis**.
 
-It is a widely used simulation tool for analysing electronic circuits before implementing them in hardware.
+SPICE is used to simulate electronic circuits and analyse their electrical behaviour before implementing them in hardware.
 
-SPICE allows designers to simulate:
-- Resistors and capacitors.
-- Diodes.
-- MOSFET transistors.
+A circuit diagram alone is not sufficient for SPICE simulation. It requires a textual description of the circuit called a **Netlist**, along with the necessary semiconductor device models.
+
+The netlist describes:
+
+- Circuit connections.
+- Component values.
+- Transistor dimensions.
 - Voltage and current sources.
-- Analog and digital-related circuit behaviour.
+- Circuit analysis commands.
 
-### What is Ngspice?
+The MOSFET model parameters describe the electrical characteristics of the transistor.
 
-Ngspice is an open-source SPICE simulator used for analysing electronic circuits.
+Using these inputs, SPICE performs circuit simulation and generates results such as voltage and current waveforms.
 
-It supports different types of analyses, including:
+---
 
-- DC Analysis
-- AC Analysis
-- Transient Analysis
-- Operating Point Analysis
+## 7. SPICE Netlist
 
-### Common SPICE Commands
+A SPICE netlist is a text-based representation of an electronic circuit.
 
-| Command | Purpose |
+It defines the components, their connections, component values and device models required for simulation.
+
+The following is a basic example of an NMOS transistor netlist structure:
+<img width="1171" height="390" alt="image" src="https://github.com/user-attachments/assets/a48bfd43-e41b-4161-9213-31154715ab36" />
+
+
+```spice
+* NMOS Circuit
+.param VDD = 1.8
+
+VGS gate 0 1.2
+VDS drain 0 1.0
+
+M1 drain gate 0 0 nmos_model W=1u L=0.15u
+
+.end
+```
+
+**Note:** This is an illustrative netlist structure. The transistor model `nmos_model` must be defined or included before running the simulation.
+
+### Explanation of Netlist Components
+
+| Component | Description |
 |---|---|
-| `.include` | Includes an external model or netlist file |
-| `.param` | Defines simulation parameters |
-| `.model` | Defines a device model |
-| `.dc` | Performs DC sweep analysis |
-| `.tran` | Performs transient analysis |
-| `.ac` | Performs AC analysis |
-| `.op` | Calculates the DC operating point |
-| `.control` | Starts a control block |
-| `plot` | Displays simulation waveforms |
-| `.end` | Ends the SPICE netlist |
+| M1 | NMOS transistor instance |
+| VGS | Gate-to-source voltage source |
+| VDS | Drain-to-source voltage source |
+| drain | Drain terminal node |
+| gate | Gate terminal node |
+| 0 | Ground reference |
+| W | Transistor channel width |
+| L | Transistor channel length |
+| nmos_model | NMOS device model |
 
----
+### MOSFET Terminal Order in SPICE
 
-## 8. Sky130 PDK Introduction
+The MOSFET terminal order in a SPICE netlist is:
 
-Sky130 is an open-source 130 nm process design kit used for learning and developing semiconductor circuits.
-
-It provides:
-- NMOS and PMOS transistor models.
-- Device model parameters.
-- Standard cell libraries.
-- Process information.
-- Technology-related design files.
-
-The Sky130 PDK allows students and engineers to explore transistor-level circuit design and simulation using open-source EDA tools.
-
----
-
-## 9. Practical Experiments
-
-### Experiment 1: Introduction to Circuit Design and SPICE Simulations
-
-**Objective:**
-
-To understand basic circuit design concepts and learn how to perform simulations using Ngspice.
-
-**Activities:**
-- Explore the Ngspice simulation environment.
-- Understand SPICE netlist structure.
-- Identify circuit components and their connections.
-- Learn how to include model files.
-- Execute basic simulation commands.
-
-**Learning:**
-
-Understood the basic workflow of describing an electronic circuit using a SPICE netlist and analysing its simulation output.
-
-### Experiment 2: NMOS Drain Current (Id) vs Drain-to-Source Voltage (Vds)
-
-**Objective:**
-
-To analyse the relationship between drain current and drain-to-source voltage.
-
-**Activities:**
-- Create the NMOS test circuit.
-- Apply gate and drain voltage sources.
-- Perform DC sweep analysis.
-- Observe drain current variations.
-- Study Id-Vds characteristics for different Vgs values.
-
-**Learning:**
-
-Understood how drain current changes with Vds and how gate voltage affects NMOS current characteristics.
-
-### Experiment 3: NMOS Resistive Region and Saturation Region of Operation
-
-**Objective:**
-
-To understand the operating regions of an NMOS transistor.
-
-**Activities:**
-- Study NMOS operation in the resistive region.
-- Observe the transition into saturation.
-- Compare drain current in both regions.
-- Understand the role of Vgs and Vds.
-- Analyse the operating characteristics using simulation.
-
-**Learning:**
-
-Understood the difference between the resistive and saturation regions and the conditions required for each operating mode.
-
-### Experiment 4: Introduction to SPICE
-
-**Objective:**
-
-To understand SPICE fundamentals and develop practical simulation skills.
-
-**Activities:**
-- Learn SPICE netlist syntax.
-- Understand voltage source definitions.
-- Study transistor model inclusion.
-- Execute Ngspice commands.
-- Plot and interpret simulation results.
-
-**Learning:**
-
-Gained practical knowledge of SPICE netlists, simulation commands and waveform analysis.
-
----
-
-## 10. Simulation Workflow
-
-The general workflow followed during the practical exercises:
-
-1. Open the Ubuntu terminal.
-2. Navigate to the working directory.
-3. Create or edit the SPICE netlist.
-4. Include the required Sky130 transistor model files.
-5. Define voltage sources and transistor connections.
-6. Configure the required DC sweep or other analysis.
-7. Execute the simulation using Ngspice.
-8. Plot and analyse the simulation waveforms.
-9. Record the observations and results.
-
-Example command:
-
-```bash
-ngspice filename.spice
+```text
+Mname Drain Gate Source Body Model
 ```
 
 ---
+
+## 8. MOSFET Model Parameters
+
+SPICE requires MOSFET model parameters to represent the electrical characteristics and behaviour of the transistor.
+
+These parameters help the simulator calculate drain current, threshold voltage and other transistor characteristics.
+
+### Important MOSFET Parameters
+
+| Parameter | Description |
+|---|---|
+| VTO | Zero-body-bias threshold voltage |
+| KP | Transconductance parameter |
+| K2 | Body-effect-related model parameter in applicable MOS models |
+| LAMBDA | Channel-length modulation parameter |
+| W | Transistor channel width |
+| L | Transistor channel length |
+| U0 | Low-field carrier mobility parameter in applicable models |
+
+### Importance of MOSFET Model Parameters
+
+- They determine the electrical behaviour of the transistor.
+- They help calculate drain current.
+- They influence switching and conduction characteristics.
+- They help simulate transistor behaviour under different operating conditions.
+
+The Sky130 PDK provides transistor models that can be included in Ngspice simulations.
+
+### Sky130 NMOS Model Files
+
+The model files are used to represent the electrical characteristics of NMOS devices under different process conditions.
+
+**ScreenShot**
+
+<img width="959" height="539" alt="cmosday1" src="https://github.com/user-attachments/assets/154059cf-3719-4606-8926-f0423191815f" />
+
+
+---
+
+## 9. PVT Corners
+
+PVT stands for:
+
+- **P – Process:** Manufacturing variations during semiconductor fabrication.
+- **V – Voltage:** Variations in the supply voltage.
+- **T – Temperature:** Variations in operating temperature.
+
+PVT corners are used to analyse how transistor and circuit performance changes under different process, voltage and temperature conditions.
+
+<img width="959" height="527" alt="cmosday1corners" src="https://github.com/user-attachments/assets/a8a27ea9-7b46-45e2-ac77-0745859db037" />
+
+
+### Importance of PVT Analysis
+
+- Helps understand manufacturing variations.
+- Analyses transistor performance at different temperatures.
+- Checks circuit behaviour under different supply voltages.
+- Helps improve circuit reliability.
+- Supports robust semiconductor circuit design.
+
+---
+
+## 10. NGSPICE Simulation and Waveform Analysis
+
+**Ngspice** is an open-source SPICE simulator used to analyse electronic circuits.
+
+It helps understand transistor-level circuit behaviour through different simulation analyses.
+
+<img width="959" height="539" alt="cmosday1graph" src="https://github.com/user-attachments/assets/97505518-f51a-483f-bd0e-312726170813" />
+
+
 
 ## 11. Learning Outcomes
 
