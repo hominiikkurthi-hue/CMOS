@@ -275,64 +275,89 @@ $$
 \frac{1}{2}\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
 $$
 
-**Step 3: Simplify the Equation**
+### Step 3: Apply the Current Equality Condition
 
-$$
+At the switching threshold (\(V_m\)), both NMOS and PMOS transistors operate in the saturation region.
+
+Therefore, the drain currents of NMOS and PMOS are equal in magnitude.
+
+\[
+I_{Dn}=|I_{Dp}|
+\]
+
+Substituting the MOSFET saturation current equations:
+
+\[
+\frac{1}{2}\beta_n(V_m-V_{Tn})^2
+=
+\frac{1}{2}\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
+\]
+
+### Step 4: Simplify the Equation
+
+Cancelling the common factor \(1/2\):
+
+\[
 \beta_n(V_m-V_{Tn})^2
 =
 \beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-$$
+\]
 
 Rearranging:
 
-$$
+\[
+\boxed{
 \frac{\beta_p}{\beta_n}
 =
 \left(
 \frac{V_m-V_{Tn}}
 {V_{DD}-V_m-|V_{Tp}|}
 \right)^2
-$$
+}
+\]
 
-**Step 4: Substitute the Transistor Strength Equations**
+### Step 5: Substitute the Transistor Strength Equations
 
-For NMOS:
+The transistor strength factor (\(\beta\)) depends on carrier mobility, oxide capacitance, and transistor dimensions.
 
-$$
+**For NMOS:**
+
+\[
 \beta_n=\mu_n C_{ox}\left(\frac{W}{L}\right)_n
-$$
+\]
 
-For PMOS:
+**For PMOS:**
 
-$$
+\[
 \beta_p=\mu_p C_{ox}\left(\frac{W}{L}\right)_p
-$$
+\]
 
-**Step 5: Final Transistor Sizing Relationship**
+Where:
 
-$$
+- \(\mu_n\) = Electron mobility
+- \(\mu_p\) = Hole mobility
+- \(C_{ox}\) = Gate oxide capacitance per unit area
+- \(W\) = Channel width
+- \(L\) = Channel length
+
+Substituting these expressions into the previous equation:
+
+\[
 \boxed{
-\frac{(W/L)_p}{(W/L)_n}
+\frac{
+\mu_p C_{ox}(W/L)_p
+}{
+\mu_n C_{ox}(W/L)_n
+}
 =
-\frac{\mu_n}{\mu_p}
 \left(
 \frac{V_m-V_{Tn}}
 {V_{DD}-V_m-|V_{Tp}|}
 \right)^2
 }
-$$
+\]
 
-**Where:**
-
-- $W$ = Channel width
-- $L$ = Channel length
-- $\mu_n$ = Electron mobility
-- $\mu_p$ = Hole mobility
-- $V_m$ = Switching threshold voltage
-- $V_{DD}$ = Supply voltage
-- $V_{Tn}$ = NMOS threshold voltage
-- $V_{Tp}$ = PMOS threshold voltage
-- $C_{ox}$ = Gate oxide capacitance per unit area
+This equation shows that the switching threshold depends on the relative strength of NMOS and PMOS transistors.
 
 **Key Observation:**
 
