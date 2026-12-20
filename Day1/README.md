@@ -1,4 +1,4 @@
-# Day 1: NMOS Drain Current (Id) vs Drain-to-Source Voltage (Vds)
+# Day 1: CMOS Circuit Design
 
 ## 1. Introduction
 
