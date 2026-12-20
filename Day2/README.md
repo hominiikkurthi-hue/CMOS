@@ -167,10 +167,6 @@ When the gate-to-source voltage is below the threshold voltage:
 - Ideally, no significant drain current flows.
 - The transistor behaves like an open switch.
 
-**Image:**
-
-[Insert MOSFET OFF State Image Here]
-
 ### ON State
 
 When the gate-to-source voltage exceeds the threshold voltage:
@@ -183,10 +179,6 @@ When the gate-to-source voltage exceeds the threshold voltage:
 - A conducting channel is established.
 - Current can flow between the drain and source terminals.
 - The transistor behaves like a closed switch in the ideal switch model.
-
-**Image:**
-
-[Insert MOSFET ON State Image Here]
 
 **Important Note:** A practical MOSFET does not behave as an ideal switch. It has finite ON resistance, and its drain current depends on the applied terminal voltages and operating region.
 
@@ -210,10 +202,6 @@ When the input voltage is LOW:
 
 **Result:** VOUT = HIGH.
 
-**Image:**
-
-[Insert LOW Input CMOS Inverter Image Here]
-
 ### Condition 2: HIGH Input (VIN = VDD)
 
 When the input voltage is HIGH:
@@ -225,10 +213,6 @@ When the input voltage is HIGH:
 - The output voltage approaches zero.
 
 **Result:** VOUT = LOW.
-
-**Image:**
-
-[Insert HIGH Input CMOS Inverter Image Here]
 
 ### CMOS Inverter Truth Table
 
@@ -293,10 +277,6 @@ The simulation is performed by varying the drain-to-source voltage for different
 4. Increasing VGSN results in higher drain current.
 5. The characteristics help identify the operating regions of the NMOS transistor.
 
-**Simulation Graph:**
-
-[Insert NMOS ID vs VDS Graph Here]
-
 ## 2.5 PMOS Drain Current Characteristics
 
 The PMOS output characteristics describe how the drain current changes with the applied drain-to-source voltage for different gate-to-source voltage values.
@@ -309,10 +289,6 @@ Unlike the NMOS, the PMOS operates with negative gate-to-source and drain-to-sou
 2. Increasing the magnitude of the gate-to-source voltage increases the drain current magnitude.
 3. The transistor exhibits linear and saturation operating regions.
 4. The output characteristics help understand PMOS switching and current behaviour.
-
-**Simulation Graph:**
-
-[Insert PMOS ID vs VDS Graph Here]
 
 ## 2.6 Combined NMOS and PMOS Characteristics
 
@@ -397,7 +373,8 @@ The following graph illustrates the NMOS and PMOS characteristic intersections a
 
 **CMOS Inverter Voltage Transfer Characteristics**
 
-[Insert CMOS Inverter VTC Graph Here]
+<img width="475" height="353" alt="image" src="https://github.com/user-attachments/assets/4bfcdac4-1e63-4d50-af70-33beb6a2ee84" />
+
 
 ### VTC Simulation Results
 
