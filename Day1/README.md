@@ -99,6 +99,9 @@ Condition:
 - Ideally, drain current is zero.
 - In practical devices, a small subthreshold leakage current may exist.
 
+<img width="160" height="181" alt="image" src="https://github.com/user-attachments/assets/8b01f1cf-ed26-4350-8d02-0ffc574b5e8a" />
+
+
 #### B. Resistive (Linear or Triode) Region
 
 Conditions:
