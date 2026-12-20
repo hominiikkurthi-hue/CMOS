@@ -32,10 +32,8 @@ The experiments provide a foundation for understanding MOSFET operation and tran
 |---|---|
 | Ngspice | Circuit simulation |
 | Sky130 PDK | NMOS and PMOS transistor models |
-| Ubuntu Linux | Simulation environment |
 | SPICE | Circuit description and simulation language |
 | Terminal | Executing simulation commands |
-| Xschem | Schematic capture (where applicable) |
 
 ---
 
@@ -99,7 +97,8 @@ Condition:
 - Ideally, drain current is zero.
 - In practical devices, a small subthreshold leakage current may exist.
 
-<img width="160" height="181" alt="image" src="https://github.com/user-attachments/assets/8b01f1cf-ed26-4350-8d02-0ffc574b5e8a" />
+<img width="1536" height="339" alt="image" src="https://github.com/user-attachments/assets/f2d9df1a-25c0-487e-980f-9a258f02717b" />
+
 
 
 #### B. Resistive (Linear or Triode) Region
@@ -118,6 +117,9 @@ Conditions:
 Drain current equation for the long-channel ideal MOSFET model:
 
 **Id = μnCox(W/L)[(Vgs - Vth)Vds - Vds²/2]**
+
+<img width="1536" height="333" alt="image" src="https://github.com/user-attachments/assets/c81f1258-c775-479f-af1e-e39d191b5fcb" />
+
 
 #### C. Saturation Region
 
@@ -142,6 +144,9 @@ Where:
 - Cox = Gate oxide capacitance per unit area.
 - W = Channel width.
 - L = Channel length.
+
+<img width="1536" height="339" alt="image" src="https://github.com/user-attachments/assets/9db27a95-adac-4067-98f8-d5a0d6d643f3" />
+
 
 *Note: These equations describe an ideal long-channel MOSFET. Actual Sky130 transistor behaviour can differ because of short-channel effects, mobility degradation and channel-length modulation.*
 
