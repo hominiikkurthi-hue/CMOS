@@ -74,6 +74,9 @@ The SPICE netlist provides all the necessary circuit information for Ngspice to 
 
 **Image:** Add the CMOS inverter circuit diagram or SPICE netlist screenshot here.
 
+<img width="364" height="549" alt="image" src="https://github.com/user-attachments/assets/62efc588-6740-422d-b5ab-f4e9a0f36054" />
+
+
 ## 1.2 SPICE Simulation for CMOS Inverter
 
 After creating the SPICE deck, we performed simulations using Ngspice to analyse the Voltage Transfer Characteristics of the CMOS inverter.
@@ -118,6 +121,9 @@ The VTC curve helps us understand the voltage switching behaviour and the operat
 
 Add the Ngspice VTC waveform screenshot here.
 
+<img width="959" height="539" alt="cmosday3" src="https://github.com/user-attachments/assets/fa87ef01-71f3-4c2b-a083-98510bf24ee5" />
+
+
 ## 1.3 Sky130 SPICE Simulation for CMOS
 
 In this experiment, we performed CMOS inverter simulations using the Sky130 Process Design Kit.
@@ -145,6 +151,9 @@ Instead of using only ideal MOSFET models, we used Sky130 device models to study
 - The VTC curve provides information about inverter performance.
 
 **Image:** Add the Sky130 CMOS inverter simulation results here.
+
+<img width="959" height="539" alt="cmosday3 1" src="https://github.com/user-attachments/assets/2dbab880-b74b-4dbd-896e-d32efded9e34" />
+
 
 ---
 
