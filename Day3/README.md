@@ -261,87 +261,9 @@ In this section, we studied how to calculate the required PMOS and NMOS transist
 
 At the switching threshold, the NMOS and PMOS drain currents are equal in magnitude.
 
-**Step 1: Current Equality**
 
-$$
-I_{Dn}=|I_{Dp}|
-$$
+<img width="578" height="259" alt="image" src="https://github.com/user-attachments/assets/3a021f1d-37a2-4887-8294-e6d91a60e971" />
 
-**Step 2: Apply the Square-Law Current Equations**
-
-$$
-\frac{1}{2}\beta_n(V_m-V_{Tn})^2
-=
-\frac{1}{2}\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-$$
-
-### Step 3: Apply the Current Equality Condition
-
-At the switching threshold, \(V_{in}=V_{out}=V_m\).
-
-The NMOS and PMOS drain currents are equal in magnitude.
-
-$$
-I_{Dn}=|I_{Dp}|
-$$
-
-Substituting the saturation current equations:
-
-$$
-\frac{1}{2}\beta_n(V_m-V_{Tn})^2
-=
-\frac{1}{2}\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-$$
-
-### Step 4: Simplify the Equation
-
-Cancelling the common factor \(1/2\):
-
-$$
-\beta_n(V_m-V_{Tn})^2
-=
-\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-$$
-
-Rearranging:
-
-$$
-\frac{\beta_p}{\beta_n}
-=
-\left(
-\frac{V_m-V_{Tn}}
-{V_{DD}-V_m-|V_{Tp}|}
-\right)^2
-$$
-
-### Step 5: Substitute the Transistor Strength Equations
-
-**For NMOS:**
-
-$$
-\beta_n=\mu_n C_{ox}\left(\frac{W_n}{L_n}\right)
-$$
-
-**For PMOS:**
-
-$$
-\beta_p=\mu_p C_{ox}\left(\frac{W_p}{L_p}\right)
-$$
-
-Substituting these equations:
-
-$$
-\frac{
-\mu_p C_{ox}\left(\frac{W_p}{L_p}\right)
-}{
-\mu_n C_{ox}\left(\frac{W_n}{L_n}\right)
-}
-=
-\left(
-\frac{V_m-V_{Tn}}
-{V_{DD}-V_m-|V_{Tp}|}
-\right)^2
-$$
 
 **Key Observation:**
 
