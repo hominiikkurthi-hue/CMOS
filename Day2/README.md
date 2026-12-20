@@ -1,10 +1,10 @@
-**1. SPICE Simulation**
+## 1. SPICE Simulation
 
 In Day 1, we learned the fundamentals of SPICE simulation, MOSFET model parameters and transistor dimensions.
 
 In Day 2, we continued the simulation experiments to understand the effect of transistor dimensions on drain current and the concept of Velocity Saturation.
 
-**1.1 Understanding Velocity Saturation**
+## 1.1 Understanding Velocity Saturation
 
 Velocity Saturation is an important phenomenon in MOSFET devices, especially in short-channel transistors.
 
@@ -330,8 +330,146 @@ Both devices contribute to controlling the output voltage based on the applied i
 
 **Combined Characteristics Graph:**
 
-[Insert Combined NMOS and PMOS Characteristics Graph Here]
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/fd3fbce7-a7b1-42f5-b176-38d69974ccc3" />
+
 
 **Key Observation:** Studying the individual and combined transistor characteristics provides an understanding of CMOS inverter operation and forms the foundation for analysing its Voltage Transfer Characteristics (VTC).
 
+## 2.4 Load-Line Analysis of CMOS Inverter
+
+Load-line analysis is used to determine the DC operating point of a CMOS inverter by combining the output characteristics of NMOS and PMOS transistors.
+
+Since both transistors are connected to the same output node, their operating conditions are related through a common output voltage.
+
+For a particular input voltage (VIN), the corresponding transistor voltages are calculated as follows.
+
+**NMOS Voltage Equations:**
+
+```math
+V_{GSN}=V_{IN}
+```
+
+```math
+V_{DSN}=V_{OUT}
+```
+
+**PMOS Voltage Equations:**
+
+```math
+V_{GSP}=V_{IN}-V_{DD}
+```
+
+```math
+V_{DSP}=V_{OUT}-V_{DD}
+```
+
+At the output node, the PMOS and NMOS currents must satisfy Kirchhoff's Current Law (KCL).
+
+Under DC steady-state conditions, the current supplied by the PMOS is balanced by the current conducted through the NMOS.
+
+To determine the operating point, the corresponding NMOS and PMOS output characteristics are plotted using the common input and output voltage references.
+
+The point where the two characteristic curves intersect represents the DC operating condition of the inverter.
+
+This procedure is repeated for multiple input voltage values to determine the corresponding output voltages.
+
+**Input Voltage Values Used for Analysis:**
+
+- VIN = 0 V
+- VIN = 0.5 V
+- VIN = 1 V
+- VIN = 1.5 V
+- VIN = 2 V
+
+The obtained intersection points are used to construct the Voltage Transfer Characteristic curve.
+
+## 2.5 Voltage Transfer Characteristic (VTC) Analysis
+
+The Voltage Transfer Characteristic (VTC) describes the output response of a CMOS inverter for different applied input voltages.
+
+It is obtained by plotting the output voltage (VOUT) on the Y-axis against the input voltage (VIN) on the X-axis.
+
+Using the operating points obtained from load-line analysis, we can observe how the inverter transitions between its HIGH and LOW output states.
+
+### Combined Load-Line and VTC Results
+
+The following graph illustrates the NMOS and PMOS characteristic intersections along with the resulting inverter transfer curve.
+
+**CMOS Inverter Voltage Transfer Characteristics**
+
+[Insert CMOS Inverter VTC Graph Here]
+
+### VTC Simulation Results
+
+For the selected supply voltage of VDD = 2 V, the following operating points were analysed.
+
+| **Input Voltage (VIN)** | **Output Voltage (VOUT)** | **PMOS Operating Region** | **NMOS Operating Region** |
+|---|---|---|---|
+| 0 V | 2 V | Linear | OFF |
+| 0.5 V | 1.5–2 V | Linear | Saturation |
+| 1 V | Approximately 1 V | Saturation | Saturation |
+| 1.5 V | 0–0.5 V | Saturation | Linear |
+| 2 V | 0 V | OFF | Linear |
+
+### Operating Point Analysis
+
+**1. Input Voltage: VIN = 0 V**
+
+- The PMOS transistor conducts and establishes the pull-up path.
+- The NMOS transistor remains in the OFF state.
+- The output node is pulled towards the positive supply.
+- The output voltage reaches approximately 2 V.
+
+**2. Input Voltage: VIN = 0.5 V**
+
+- The PMOS transistor operates in the linear region.
+- The NMOS transistor operates in saturation.
+- Both transistor characteristics contribute to determining the output voltage.
+- The output remains relatively close to the HIGH voltage level.
+
+**3. Input Voltage: VIN = 1 V**
+
+- Both NMOS and PMOS transistors operate in the saturation region.
+- The inverter approaches its switching transition.
+- The output voltage is approximately 1 V.
+
+**4. Input Voltage: VIN = 1.5 V**
+
+- The PMOS transistor operates in saturation.
+- The NMOS transistor operates in the linear region.
+- The pull-down action of the NMOS becomes dominant.
+- The output voltage moves towards the LOW level.
+
+**5. Input Voltage: VIN = 2 V**
+
+- The PMOS transistor turns OFF.
+- The NMOS transistor conducts strongly.
+- The output node is pulled towards ground.
+- The output voltage approaches 0 V.
+
+### Key Observations
+
+1. At lower input voltages, the output remains close to the supply voltage.
+2. As the input voltage increases, the output voltage starts decreasing.
+3. Around the switching region, the output voltage changes rapidly.
+4. At higher input voltages, the output approaches ground potential.
+5. The intersection of NMOS and PMOS characteristics determines the inverter's DC operating point.
+
+**Key Takeaway:** Load-line analysis provides the operating points required to construct the CMOS inverter VTC and understand its voltage switching behaviour.
+
+---
+
+# 3. Conclusion
+
+In this experiment, we investigated the electrical behaviour of MOSFETs and the switching characteristics of a CMOS inverter through SPICE simulations.
+
+Initially, we examined how transistor width and length influence drain current and studied the effect of velocity saturation in short-channel devices.
+
+We further analysed the NMOS and PMOS current-voltage characteristics and explored their different operating regions.
+
+The CMOS inverter operation was studied by examining the complementary switching behaviour of the two transistors under different input conditions.
+
+Finally, load-line analysis was performed to identify the DC operating points of the inverter. These points were used to construct and analyse the Voltage Transfer Characteristic (VTC).
+
+**Day 2 Outcome:** Gained an understanding of MOSFET dimension effects, velocity saturation, NMOS and PMOS characteristics, CMOS inverter switching, load-line analysis and Voltage Transfer Characteristics.
 
