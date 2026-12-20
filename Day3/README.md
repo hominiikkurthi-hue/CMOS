@@ -277,87 +277,71 @@ $$
 
 ### Step 3: Apply the Current Equality Condition
 
-At the switching threshold (\(V_m\)), both NMOS and PMOS transistors operate in the saturation region.
+At the switching threshold, \(V_{in}=V_{out}=V_m\).
 
-Therefore, the drain currents of NMOS and PMOS are equal in magnitude.
+The NMOS and PMOS drain currents are equal in magnitude.
 
-\[
+$$
 I_{Dn}=|I_{Dp}|
-\]
+$$
 
-Substituting the MOSFET saturation current equations:
+Substituting the saturation current equations:
 
-\[
+$$
 \frac{1}{2}\beta_n(V_m-V_{Tn})^2
 =
 \frac{1}{2}\beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-\]
+$$
 
 ### Step 4: Simplify the Equation
 
 Cancelling the common factor \(1/2\):
 
-\[
+$$
 \beta_n(V_m-V_{Tn})^2
 =
 \beta_p(V_{DD}-V_m-|V_{Tp}|)^2
-\]
+$$
 
 Rearranging:
 
-\[
-\boxed{
+$$
 \frac{\beta_p}{\beta_n}
 =
 \left(
 \frac{V_m-V_{Tn}}
 {V_{DD}-V_m-|V_{Tp}|}
 \right)^2
-}
-\]
+$$
 
 ### Step 5: Substitute the Transistor Strength Equations
 
-The transistor strength factor (\(\beta\)) depends on carrier mobility, oxide capacitance, and transistor dimensions.
-
 **For NMOS:**
 
-\[
-\beta_n=\mu_n C_{ox}\left(\frac{W}{L}\right)_n
-\]
+$$
+\beta_n=\mu_n C_{ox}\left(\frac{W_n}{L_n}\right)
+$$
 
 **For PMOS:**
 
-\[
-\beta_p=\mu_p C_{ox}\left(\frac{W}{L}\right)_p
-\]
+$$
+\beta_p=\mu_p C_{ox}\left(\frac{W_p}{L_p}\right)
+$$
 
-Where:
+Substituting these equations:
 
-- \(\mu_n\) = Electron mobility
-- \(\mu_p\) = Hole mobility
-- \(C_{ox}\) = Gate oxide capacitance per unit area
-- \(W\) = Channel width
-- \(L\) = Channel length
-
-Substituting these expressions into the previous equation:
-
-\[
-\boxed{
+$$
 \frac{
-\mu_p C_{ox}(W/L)_p
+\mu_p C_{ox}\left(\frac{W_p}{L_p}\right)
 }{
-\mu_n C_{ox}(W/L)_n
+\mu_n C_{ox}\left(\frac{W_n}{L_n}\right)
 }
 =
 \left(
 \frac{V_m-V_{Tn}}
 {V_{DD}-V_m-|V_{Tp}|}
 \right)^2
-}
-\]
-
-This equation shows that the switching threshold depends on the relative strength of NMOS and PMOS transistors.
+$$
 
 **Key Observation:**
 
