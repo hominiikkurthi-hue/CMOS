@@ -527,6 +527,54 @@ Switching threshold analysis helps evaluate the noise tolerance and reliability 
 Proper transistor sizing helps designers balance switching speed, power consumption, and circuit area.
 
 ---
+## 3. Static Behaviour Evaluation – CMOS Inverter Robustness
+
+### 3.1 Switching Threshold (Vm)
+
+
+<img width="662" height="308" alt="image" src="https://github.com/user-attachments/assets/5e757971-ee10-4a27-96d0-21432e19c4f9" />
+
+
+The switching threshold (\(V_m\)) is the voltage at which the input voltage (\(V_{in}\)) is equal to the output voltage (\(V_{out}\)) of a CMOS inverter.
+
+\[
+V_{in}=V_{out}=V_m
+\]
+
+To study the effect of transistor sizing on the switching threshold, simulations were performed by varying the NMOS width while keeping the PMOS dimensions constant.
+
+**Simulation Parameters:**
+
+- NMOS Width (\(W_n\)) = 0.375 µm
+- PMOS Width (\(W_p\)) = 0.375 µm (initial configuration)
+- Channel Length (\(L_n=L_p\)) = 0.25 µm
+- NMOS Width-to-Length Ratio (\(W_n/L_n\)) = 1.5
+- PMOS Width-to-Length Ratio (\(W_p/L_p\)) = 1.5 (initial configuration)
+
+### 3.2 Simulation Results
+
+The following table shows the variation in rise delay, fall delay, and switching threshold for different NMOS width-to-length ratios.
+
+| PMOS Ratio (\(W_p/L_p\)) | NMOS Ratio (\(W_n/L_n\)) | Rise Delay | Fall Delay | \(V_m\) |
+|---|---:|---:|---:|---:|
+| \(W_p/L_p\) | \(W_n/L_n\) | 148 ps | 71 ps | 0.99 V |
+| \(W_p/L_p\) | \(2W_n/L_n\) | 80 ps | 76 ps | 1.2 V |
+| \(W_p/L_p\) | \(3W_n/L_n\) | 57 ps | 80 ps | 1.25 V |
+| \(W_p/L_p\) | \(4W_n/L_n\) | 45 ps | 84 ps | 1.35 V |
+| \(W_p/L_p\) | \(5W_n/L_n\) | 37 ps | 88 ps | 1.4 V |
+
+**Observation:**
+
+- As the NMOS width increases, the rise delay decreases from 148 ps to 37 ps.
+- The fall delay gradually increases from 71 ps to 88 ps.
+- The switching threshold (\(V_m\)) increases from 0.99 V to 1.4 V.
+- Changing the NMOS and PMOS strength ratio affects the switching point and timing characteristics of the CMOS inverter.
+
+**Key Point:**
+
+\(V_m\) represents the switching point of the CMOS inverter where the input and output voltages are equal.
+
+
 
 # Conclusion
 
