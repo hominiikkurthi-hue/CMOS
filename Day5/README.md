@@ -238,15 +238,8 @@ The experiment focuses on variations in transistor dimensions and gate oxide thi
 | PMOS Model | SKY130 PMOS model |
 | NMOS Model | SKY130 NMOS model |
 
-## 6. Practical Experiment – Power Supply Variation Analysis
 
-### 6.1 Simulation Setup
-
-The CMOS inverter was simulated using the SkyWater SKY130 PDK and NGSpice to study the effect of power supply voltage variations on its Voltage Transfer Characteristics (VTC).
-
-The simulation was performed by changing the supply voltage while observing the corresponding output voltage response.
-
-### 6.2 CMOS Inverter DC Transfer Characteristics
+### 7.2 CMOS Inverter DC Transfer Characteristics
 
 Initially, a DC transfer characteristic analysis was performed to observe the relationship between the input voltage ($V_{in}$) and output voltage ($V_{out}$) of the CMOS inverter.
 
@@ -265,7 +258,7 @@ The simulation produces the following VTC curve.
 - At high input voltage, the output voltage approaches LOW.
 - The VTC demonstrates the inverting behaviour of the CMOS inverter.
 
-### 6.3 Effect of Power Supply Voltage Variations
+### 7.3 Effect of Power Supply Voltage Variations
 
 To study the effect of power supply variations, the CMOS inverter was simulated under different supply voltage conditions.
 
