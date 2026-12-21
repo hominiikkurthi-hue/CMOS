@@ -36,10 +36,6 @@ Noise margins help us understand the reliability and robustness of a digital cir
 - Higher noise margins provide better immunity against unwanted voltage variations.
 - Both NMH and NML are important for reliable digital circuit operation.
 
-**Image:**
-
-<!-- Add noise margin introduction image here -->
-
 ## 2. Noise Margin Voltage Parameters
 
 To calculate the noise margins of a CMOS inverter, four important voltage parameters are identified from its Voltage Transfer Characteristic (VTC).
@@ -63,6 +59,51 @@ The maximum input voltage recognized as a valid logic LOW.
 These voltage parameters are obtained from the VTC curve.
 
 The points VIL and VIH are identified where the slope of the VTC curve is equal to -1.
+
+The four important voltage parameters used to describe CMOS logic levels are:
+
+Parameter
+
+Description
+
+$V_{IL}$
+
+Maximum input voltage recognised as LOW
+
+$V_{IH}$
+
+Minimum input voltage recognised as HIGH
+
+$V_{OL}$
+
+Maximum output voltage recognised as LOW
+
+$V_{OH}$
+
+Minimum output voltage recognised as HIGH
+
+The input voltage regions are:
+
+Logic LOW
+
+$$
+V_{in}\leq V_{IL}
+$$
+
+Undefined Region
+
+$$
+V_{IL}<V_{in}<V_{IH}
+$$
+
+Logic HIGH
+
+$$
+V_{in}\geq V_{IH}
+$$
+
+The undefined region is the transition range in which the input cannot be guaranteed to represent a valid LOW or HIGH logic level.
+
 
 **Image:**
 
