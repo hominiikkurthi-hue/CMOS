@@ -238,37 +238,53 @@ The experiment focuses on variations in transistor dimensions and gate oxide thi
 | PMOS Model | SKY130 PMOS model |
 | NMOS Model | SKY130 NMOS model |
 
-### 7.2 Etching Process Variation Analysis
+## 6. Practical Experiment – Power Supply Variation Analysis
 
-The etching process can introduce variations in transistor dimensions, particularly the effective channel length.
+### 6.1 Simulation Setup
 
-These variations affect the transistor drive current and the Voltage Transfer Characteristics of the CMOS inverter.
+The CMOS inverter was simulated using the SkyWater SKY130 PDK and NGSpice to study the effect of power supply voltage variations on its Voltage Transfer Characteristics (VTC).
 
-**Observations:**
+The simulation was performed by changing the supply voltage while observing the corresponding output voltage response.
 
-- Channel length variations affect transistor drain current.
-- Changes in transistor dimensions influence the relative strengths of PMOS and NMOS devices.
-- The switching characteristics of the inverter may change due to device variations.
+### 6.2 CMOS Inverter DC Transfer Characteristics
 
-**Etching Process Variation Simulation**
+Initially, a DC transfer characteristic analysis was performed to observe the relationship between the input voltage ($V_{in}$) and output voltage ($V_{out}$) of the CMOS inverter.
 
-<!-- Add etching variation simulation screenshot here -->
+The simulation produces the following VTC curve.
 
-### 7.3 Gate Oxide Thickness Variation Analysis
+**CMOS Inverter Voltage Transfer Characteristics**
 
-Gate oxide thickness variations affect the gate oxide capacitance and MOSFET electrical characteristics.
+<img width="953" height="539" alt="cmosday5 1" src="https://github.com/user-attachments/assets/f0e07b42-7cec-4876-9b14-5459bde403e5" />
 
-The effect of these variations can be studied by comparing transistor behaviour under different oxide thickness conditions.
 
 **Observations:**
 
-- Gate oxide thickness affects gate capacitance.
-- Changes in gate capacitance influence transistor characteristics.
-- Device variations can affect the switching behaviour of the CMOS inverter.
+- At low input voltage, the output voltage remains HIGH.
+- As the input voltage increases, the output voltage decreases.
+- During the transition region, the output voltage changes rapidly.
+- At high input voltage, the output voltage approaches LOW.
+- The VTC demonstrates the inverting behaviour of the CMOS inverter.
 
-**Gate Oxide Thickness Variation Simulation**
+### 6.3 Effect of Power Supply Voltage Variations
 
-<!-- Add oxide thickness variation simulation screenshot here -->
+To study the effect of power supply variations, the CMOS inverter was simulated under different supply voltage conditions.
+
+Multiple DC transfer characteristic curves were obtained by varying the supply voltage.
+
+The resulting VTC curves are shown below.
+
+**CMOS Inverter VTC Under Different Power Supply Voltages**
+
+<img width="959" height="536" alt="cmosday5" src="https://github.com/user-attachments/assets/fc8695e7-a5a8-48ad-a0f2-c4ff559d83ee" />
+
+**Observations:**
+
+- The output HIGH voltage changes with the supply voltage.
+- Higher supply voltage produces a higher output voltage in the logic HIGH state.
+- As the supply voltage decreases, the output voltage level also decreases.
+- The switching characteristics of the inverter change with supply voltage.
+- Lower supply voltage reduces the voltage swing available at the output.
+- The comparison demonstrates the effect of supply voltage variations on CMOS inverter operation.
 
 ## 8. Simulation Results and Analysis
 
