@@ -59,7 +59,8 @@ The maximum input voltage recognized as a valid logic LOW.
 These voltage parameters are obtained from the VTC curve.
 
 The points VIL and VIH are identified where the slope of the VTC curve is equal to -1.
-## 3. Logic Voltage Levels
+
+## 2.1 Logic Voltage Levels
 
 The four important voltage parameters used to describe CMOS logic levels are:
 
@@ -125,10 +126,6 @@ NML = V_{IL} - V_{OL}
 - Higher noise margins indicate better noise immunity.
 - A well-designed CMOS inverter should provide sufficient noise margins for reliable operation.
 
-**Image:**
-
-<!-- Add noise margin calculation image here -->
-
 ## 4. Noise Margin Variation with Respect to PMOS Width
 
 The PMOS transistor width plays an important role in determining the switching characteristics of a CMOS inverter.
@@ -148,9 +145,28 @@ As a result, the switching threshold and voltage transfer characteristics of the
 
 This analysis helps us understand how transistor sizing influences the noise immunity and robustness of a CMOS inverter.
 
-**Image:**
+###  Theoretical Comparison
 
-<!-- Add PMOS width variation simulation image here -->
+The following table illustrates the effect of different PMOS-to-NMOS transistor sizing ratios on the noise margins and switching threshold of a CMOS inverter.
+
+**Reference:** Theoretical example using TSMC 0.25 µm technology. These values are for theoretical comparison and are not measured SKY130 simulation results.
+
+| **Sizing Ratio** | **NMH (V)** | **NML (V)** | **VM (V)** |
+|---|---|---|---|
+| 1× | 0.30 | 0.30 | 0.99 |
+| 2× | 0.35 | 0.30 | 1.20 |
+| 3× | 0.40 | 0.30 | 1.25 |
+| 4× | 0.42 | 0.27 | 1.30 |
+| 5× | 0.42 | 0.27 | 1.44 |
+
+**Observations:**
+
+- As the PMOS sizing ratio increases, the switching threshold ($V_M$) generally increases.
+- The HIGH noise margin ($NM_H$) increases with PMOS sizing.
+- The LOW noise margin ($NM_L$) remains nearly constant initially and decreases at higher sizing ratios.
+- Transistor sizing affects the switching behaviour and noise immunity of the CMOS inverter.
+
+The comparison demonstrates that the relative sizing of PMOS and NMOS transistors plays an important role in determining the switching threshold and noise margins of a CMOS inverter.
 
 ## 5. Sky130 Noise Margin Analysis
 
