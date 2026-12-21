@@ -66,7 +66,8 @@ The points VIL and VIH are identified where the slope of the VTC curve is equal 
 
 **Image:**
 
-<!-- Add noise margin voltage parameters VTC image here -->
+<img width="605" height="279" alt="image" src="https://github.com/user-attachments/assets/318cb1f1-ef36-4931-9404-970bf70d4812" />
+
 
 ## 3. Noise Margin Equations and Summary
 
