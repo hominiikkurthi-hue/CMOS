@@ -67,6 +67,9 @@ When the supply voltage changes, the operating conditions of the PMOS and NMOS t
 - Supply voltage variations can affect the switching characteristics of the inverter.
 - Reduced supply voltage can decrease dynamic power consumption.
 
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-21 at 4 09 35 PM" src="https://github.com/user-attachments/assets/c6792045-6f61-433b-ab37-e996fb824e3e" />
+
+
 ## 4. Advantages and Disadvantages of Low Supply Voltage
 
 Operating CMOS circuits at lower supply voltages provides several advantages and challenges.
