@@ -183,11 +183,91 @@ The simulation results are used to identify the voltage parameters and evaluate 
 - Calculating NMH and NML.
 - Evaluating the noise margin characteristics of the Sky130 CMOS inverter.
 
-**Image:**
+## 8. Practical Experiment – SKY130 and NGSpice
 
-<!-- Add Sky130 noise margin simulation results here -->
+### 8.1 Simulation Setup
+
+The CMOS inverter was simulated using the SkyWater SKY130 PDK to analyse its static behaviour and Voltage Transfer Characteristics (VTC).
+
+The simulation parameters are listed below:
+
+| **Parameter** | **Value** |
+|---|---|
+| Technology | SKY130 |
+| Simulator | NGSpice |
+| Process Corner | TT |
+| Supply Voltage | 1.8 V |
+| PMOS Model | `pfet_01v8` |
+| NMOS Model | `nfet_01v8` |
+| PMOS Width | 1 µm |
+| NMOS Width | 0.36 µm |
+| Channel Length | 0.15 µm |
+| Load Capacitance | 50 fF |
+
+### 8.2 Navigate to the Design Directory
+
+To perform the simulation, navigate to the SKY130 circuit design workshop directory.
+
+```bash
+cd ~/sky130CircuitDesignWorkshop
+cd design
+ls
+```
+
+### 8.3 DC Sweep Analysis
+
+A DC sweep analysis was performed to study the relationship between the input voltage and output voltage of the CMOS inverter.
+
+The input voltage was varied from 0 V to 1.8 V with a step size of 0.01 V.
+
+The following DC sweep command was used:
+
+```spice
+.dc Vin 0 1.8 0.01
+```
+
+### 8.4 Run the Simulation
+
+The following NGSpice netlist was used for the CMOS inverter noise margin analysis.
+
+**Netlist File:**
+
+`day4_inv_noise_margin_wp1_wn036.spice`
+
+**Execute the Simulation:**
+
+```bash
+ngspice day4_inv_noise_margin_wp1_wn036.spice
+```
+
+After entering the NGSpice terminal, execute the following commands:
+
+```spice
+run
+plot v(out) vs v(in)
+```
+
+These commands execute the DC sweep analysis and generate the Voltage Transfer Characteristic plot.
 
 ---
+
+## 9. Simulation Results
+
+### 9.1 Voltage Transfer Characteristics (VTC)
+
+The Voltage Transfer Characteristic (VTC) plot represents the relationship between the input voltage ($V_{in}$) and output voltage ($V_{out}$) of the CMOS inverter.
+
+**Observations:**
+
+- At low input voltage, the PMOS transistor remains ON and the output voltage stays HIGH.
+- As the input voltage increases, the NMOS transistor starts conducting and the output voltage decreases.
+- The transition occurs approximately between 0.85 V and 0.90 V.
+- At high input voltage, the NMOS transistor remains ON and the output voltage approaches LOW.
+
+**CMOS Inverter Voltage Transfer Characteristics**
+
+<img width="959" height="527" alt="cmosday4-1" src="https://github.com/user-attachments/assets/0f5d4347-0315-4737-b3ef-8a2ec3c77aeb" />
+
 
 ## Conclusion
 
