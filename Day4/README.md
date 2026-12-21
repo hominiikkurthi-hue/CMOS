@@ -59,44 +59,32 @@ The maximum input voltage recognized as a valid logic LOW.
 These voltage parameters are obtained from the VTC curve.
 
 The points VIL and VIH are identified where the slope of the VTC curve is equal to -1.
+## 3. Logic Voltage Levels
 
 The four important voltage parameters used to describe CMOS logic levels are:
 
-Parameter
-
-Description
-
-$V_{IL}$
-
-Maximum input voltage recognised as LOW
-
-$V_{IH}$
-
-Minimum input voltage recognised as HIGH
-
-$V_{OL}$
-
-Maximum output voltage recognised as LOW
-
-$V_{OH}$
-
-Minimum output voltage recognised as HIGH
+| Parameter | Description |
+|---|---|
+| $V_{IL}$ | Maximum input voltage recognised as LOW |
+| $V_{IH}$ | Minimum input voltage recognised as HIGH |
+| $V_{OL}$ | Maximum output voltage recognised as LOW |
+| $V_{OH}$ | Minimum output voltage recognised as HIGH |
 
 The input voltage regions are:
 
-Logic LOW
+**Logic LOW:**
 
 $$
 V_{in}\leq V_{IL}
 $$
 
-Undefined Region
+**Undefined Region:**
 
 $$
 V_{IL}<V_{in}<V_{IH}
 $$
 
-Logic HIGH
+**Logic HIGH:**
 
 $$
 V_{in}\geq V_{IH}
